@@ -1,0 +1,53 @@
+{
+    "personal": {
+        "name": "Kauã Bezerra Brito",
+        "spoken_languages": {
+            "Portuguese": "Native",
+            "English": "Intermediate"
+        },
+        "interests": [
+            "Cybersecurity",
+            "Backend Development"
+        ]
+    },
+    "education": {
+        "institution": "PUC-SP",
+        "degree": "Computer Science",
+        "start_year": 2025,
+        "start_semester": 1
+    },
+    "technical": {
+        "operating_systems": [
+            "Linux (Ubuntu)",
+            "Windows"
+        ],
+        "programming_languages": [
+            "C",
+            "C++",
+            "Java",
+            "Python"
+        ],
+        "frameworks": [
+            "FastAPI",
+            "Spring Boot"
+        ],
+        "databases": [
+            "PostgreSQL",
+            "SQLite"
+        ],
+        "tools": [
+            "Git",
+            "GitHub"
+        ],
+        "currently_learning": [
+            "Computer Networking"
+        ]
+    },
+    "github": {
+        "username": "KauaBezerraBrito"
+    },
+    "contact": {
+        "email": "kaua.bbrito@outlook.com",
+        "linkedin": "https://www.linkedin.com/in/kau%C3%A3-bezerra/"
+    }
+}
