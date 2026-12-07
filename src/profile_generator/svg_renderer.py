@@ -21,6 +21,43 @@ PORTRAIT_WIDTH = 420
 PORTRAIT_FONT_SIZE = 12
 PORTRAIT_LINE_HEIGHT = 14
 
+ANIMATION_STYLES = """
+<style>
+    @media (prefers-reduced-motion: no-preference) {
+        .command-char {
+            animation: type-character 1ms step-end both;
+        }
+
+        #terminal-output {
+            animation: reveal 120ms ease-out 1.05s both;
+        }
+
+        #final-prompt {
+            animation: reveal 1ms step-end 1.25s both;
+        }
+
+        #cursor {
+            animation: blink 1s step-end 1.35s infinite;
+        }
+
+        @keyframes type-character {
+            from { fill-opacity: 0; }
+            to { fill-opacity: 1; }
+        }
+
+        @keyframes reveal {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes blink {
+            0%, 100% { fill-opacity: 1; }
+            50% { fill-opacity: 0; }
+        }
+    }
+</style>
+"""
+
 def svg_text(
     x: float,
     y: float,
@@ -40,10 +77,22 @@ def render_prompt(
     command: str | None = None,
 ) -> str:
     if command is not None:
+        characters = []
+
+        for index, character in enumerate(command):
+            delay = 0.15 + index * 0.09
+
+            characters.append(
+                f'<tspan class="command-char" '
+                f'style="animation-delay: {delay:.2f}s">'
+                f'{escape(character)}</tspan>'
+            )
+
         suffix = (
             f'<tspan fill="{COMMAND_COLOR}">'
-            f' {escape(command)}</tspan>'
+            f' {"".join(characters)}</tspan>'
         )
+
     else:
         suffix = (
             f'<tspan id="cursor" fill="{COMMAND_COLOR}">'
@@ -249,9 +298,9 @@ def render_profile_svg(
 
     prompt = f"{username}@github:~$"
 
-    elements = [
-        render_prompt(prompt, 36, command="fastfetch")
-    ]
+    header = render_prompt(prompt, 36, command="fastfetch")
+
+    elements = []
 
     section_top = 65
     y = section_top
@@ -319,9 +368,7 @@ def render_profile_svg(
 
     height = footer_y + PADDING
 
-    elements.append(
-        render_prompt(prompt, footer_y)
-    )
+    footer = render_prompt(prompt, footer_y)
 
     content = "\n".join(elements)
 
@@ -331,9 +378,21 @@ def render_profile_svg(
     viewBox="0 0 {WIDTH} {height}"
     role="img">
     <title>{escape(personal["name"])} - GitHub Profile</title>
+
+    {ANIMATION_STYLES}
+
     <rect width="100%" height="100%" rx="10" fill="{BACKGROUND}"/>
+
     <g font-family="{FONT_FAMILY}">
-        {content}
+        {header}
+
+        <g id="terminal-output">
+            {content}
+        </g>
+
+        <g id="final-prompt">
+            {footer}
+        </g>
     </g>
 </svg>
 """
