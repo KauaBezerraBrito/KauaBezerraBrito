@@ -1,2 +1,1 @@
-def main() -> None:
-    print("Hello from profile-generator!")
+from profile_generator.cli import main
