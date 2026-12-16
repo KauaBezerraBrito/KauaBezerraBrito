@@ -37,10 +37,12 @@
         ],
         "tools": [
             "Git",
-            "GitHub"
+            "GitHub",
+            "Wireshark"
         ],
         "currently_learning": [
-            "Computer Networking"
+            "Computer Networking",
+            "Cybersecurity"
         ]
     },
     "github": {

@@ -1,8 +1,6 @@
 from pathlib import Path
-
-import pytest
 from PIL import Image, ImageFont
-
+import pytest
 from profile_generator.ascii_art import (
     ASCII_CHARS,
     apply_gamma,
@@ -14,7 +12,6 @@ from profile_generator.ascii_art import (
     resize_image,
     to_grayscale,
 )
-
 
 @pytest.fixture
 def font_path(monkeypatch: pytest.MonkeyPatch) -> Path:
@@ -28,7 +25,6 @@ def font_path(monkeypatch: pytest.MonkeyPatch) -> Path:
 
     return Path("test-font.ttf")
 
-
 def test_load_image(tmp_path: Path) -> None:
     image_path = tmp_path / "test.png"
 
@@ -40,14 +36,12 @@ def test_load_image(tmp_path: Path) -> None:
         assert loaded.size == (10, 20)
         assert loaded.mode == "RGB"
 
-
 def test_to_grayscale_rgb() -> None:
     with Image.new("RGB", (10, 20), (100, 100, 100)) as image:
         with to_grayscale(image) as grayscale:
             assert grayscale.mode == "L"
             assert grayscale.size == (10, 20)
             assert grayscale.getpixel((0, 0)) == 100
-
 
 @pytest.mark.parametrize(
     "alpha, expected",
@@ -70,7 +64,6 @@ def test_to_grayscale_rgba(
             assert grayscale.mode == "L"
             assert grayscale.getpixel((0, 0)) == expected
 
-
 def test_apply_gamma() -> None:
     with Image.new("L", (5, 1)) as image:
         image.putdata([0, 64, 128, 192, 255])
@@ -80,13 +73,11 @@ def test_apply_gamma() -> None:
                 0, 111, 169, 215, 255
             ]
 
-
 @pytest.mark.parametrize("gamma", [0, -1])
 def test_apply_gamma_invalid_gamma(gamma: float) -> None:
     with Image.new("L", (1, 1)) as image:
         with pytest.raises(ValueError):
             apply_gamma(image, gamma=gamma)
-
 
 def test_resize_image() -> None:
     with Image.new("L", (120, 80)) as image:
@@ -94,12 +85,10 @@ def test_resize_image() -> None:
             assert resized.size == (60, 20)
             assert resized.mode == "L"
 
-
 def test_resize_image_minimum_height() -> None:
     with Image.new("L", (1000, 1)) as image:
         with resize_image(image, width=10) as resized:
             assert resized.size == (10, 1)
-
 
 @pytest.mark.parametrize(
     "width, correction_factor",
@@ -122,7 +111,6 @@ def test_resize_image_invalid_parameters(
                 correction_factor=correction_factor,
             )
 
-
 def test_build_lookup_table(font_path: Path) -> None:
     lookup_table = build_lookup_table(
         font_path,
@@ -136,7 +124,6 @@ def test_build_lookup_table(font_path: Path) -> None:
     assert lookup_table[128] == "@"
     assert lookup_table[255] == "@"
 
-
 def test_pixel_to_ascii() -> None:
     lookup_table = tuple(" " * 128 + "@" * 128)
 
@@ -145,7 +132,6 @@ def test_pixel_to_ascii() -> None:
     assert pixel_to_ascii(128, lookup_table) == "@"
     assert pixel_to_ascii(255, lookup_table) == "@"
 
-
 def test_image_to_ascii() -> None:
     lookup_table = tuple(" " * 128 + "@" * 128)
 
@@ -153,7 +139,6 @@ def test_image_to_ascii() -> None:
         image.putdata([0, 255, 255, 0])
 
         assert image_to_ascii(image, lookup_table) == " @\n@ "
-
 
 def test_convert_image_to_ascii(
     tmp_path: Path,
