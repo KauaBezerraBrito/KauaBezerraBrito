@@ -83,21 +83,21 @@
 <path d="M 475 510 V 500 H 742.5 M 824.5 500 H 1092 V 510 M 475 659 V 669 H 1092 V 659" fill="none" stroke="#EF4444" stroke-width="1.5"/>
 <text x="783.5" y="505" fill="#EF4444" font-size="17" text-anchor="middle">GitHub</text>
 <text x="493" y="529" fill="#EF4444" font-size="16">Public repos</text>
-<text x="773" y="529" fill="#E6E6E6" font-size="16">9</text>
+<text x="773" y="529" fill="#E6E6E6" font-size="16">7</text>
 <text x="493" y="550" fill="#EF4444" font-size="16">Stars received</text>
-<text x="773" y="550" fill="#E6E6E6" font-size="16">7</text>
+<text x="773" y="550" fill="#E6E6E6" font-size="16">4</text>
 <text x="493" y="571" fill="#EF4444" font-size="16"></text>
 <text x="773" y="571" fill="#E6E6E6" font-size="16">Last 12 months</text>
 <text x="913" y="571" fill="#E6E6E6" font-size="16">All time</text>
 <text x="493" y="592" fill="#EF4444" font-size="16">Commits</text>
-<text x="773" y="592" fill="#E6E6E6" font-size="16">130</text>
-<text x="913" y="592" fill="#E6E6E6" font-size="16">205</text>
+<text x="773" y="592" fill="#E6E6E6" font-size="16">123</text>
+<text x="913" y="592" fill="#E6E6E6" font-size="16">198</text>
 <text x="493" y="613" fill="#EF4444" font-size="16">Pull requests</text>
-<text x="773" y="613" fill="#E6E6E6" font-size="16">23</text>
-<text x="913" y="613" fill="#E6E6E6" font-size="16">24</text>
+<text x="773" y="613" fill="#E6E6E6" font-size="16">26</text>
+<text x="913" y="613" fill="#E6E6E6" font-size="16">27</text>
 <text x="493" y="634" fill="#EF4444" font-size="16">Restricted contributions</text>
-<text x="773" y="634" fill="#E6E6E6" font-size="16">182</text>
-<text x="913" y="634" fill="#E6E6E6" font-size="16">233</text>
+<text x="773" y="634" fill="#E6E6E6" font-size="16">187</text>
+<text x="913" y="634" fill="#E6E6E6" font-size="16">238</text>
 <text x="493" y="655" fill="#EF4444" font-size="16">Repos contributed to</text>
 <text x="773" y="655" fill="#E6E6E6" font-size="16">3</text>
 <text x="913" y="655" fill="#E6E6E6" font-size="16">6</text>
